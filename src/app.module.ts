@@ -1,10 +1,12 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { MongooseModule } from '@nestjs/mongoose';
+import { ClientesModule } from './clientes/clientes.module';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    MongooseModule.forRoot(
+  'mongodb+srv://crisca807_db_user:1034777256Millos%40@ritmos.x6r0tsh.mongodb.net/ritmosdb?retryWrites=true&w=majority'),
+    ClientesModule,
+  ],
 })
 export class AppModule {}
