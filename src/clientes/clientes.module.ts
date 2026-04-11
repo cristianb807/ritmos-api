@@ -13,5 +13,6 @@ import { Cliente, ClienteSchema } from './schemas/cliente.schema';
   ],
   controllers: [ClientesController],
   providers: [ClientesService],
+  exports: [ClientesService],
 })
 export class ClientesModule {}

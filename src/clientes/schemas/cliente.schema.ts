@@ -18,6 +18,9 @@ export class Cliente {
   @Prop()
   telefono: string;
 
+  // 🔥 NUEVO: ROLES
+  @Prop({ enum: ['admin', 'cliente'], default: 'cliente' })
+  role: string;
 }
 
 export const ClienteSchema = SchemaFactory.createForClass(Cliente);

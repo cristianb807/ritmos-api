@@ -30,5 +30,7 @@ export class ClientesService {
   async obtenerTodos() {
     return this.clienteModel.find().select('-password');
   }
-
+async buscarPorCorreo(correo: string) {
+  return this.clienteModel.findOne({ correo });
+}
 }

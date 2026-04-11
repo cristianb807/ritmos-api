@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, MinLength, IsOptional } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreateClienteDto {
 
@@ -8,9 +8,14 @@ export class CreateClienteDto {
   @IsEmail()
   correo: string;
 
-  @MinLength(6)
+  @IsNotEmpty()
   password: string;
 
   @IsOptional()
-  telefono?: string;
+  telefono: string;
+
+  // 🔥 AGREGAR ESTO
+  @IsOptional()
+  @IsString()
+  role: string;
 }
